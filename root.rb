@@ -6,7 +6,6 @@ require 'sinatra/r18n'
 require 'uri'
 
 require_relative 'lib/mailer'
-require_relative 'lib/mattermost'
 
 class OrgNotConfigured < StandardError; end
 
@@ -68,12 +67,10 @@ class LogWithId
 
   def loudinfo(msg)
     info(msg)
-    send_to_mattermost(msg)
   end
 
   def louderror(msg)
     error(msg)
-    send_to_mattermost("ERROR: #{msg}")
   end
 
   def request_info(msg, request)
@@ -82,16 +79,6 @@ class LogWithId
     x_forwarded_for = request.env['HTTP_X_FORWARDED_FOR'] || '?'
 
     info "#{ msg } from IP=#{ remote_addr } (x_real_ip=#{ x_real_ip }, x_forwarded_for=#{ x_forwarded_for })"
-  end
-
-  def send_to_mattermost(msg)
-    Thread.new do
-      begin
-        $mattermost.send(@logger, msg)
-      rescue StandardError => e
-        @logger.error("error in sending a message to Mattermost: #{e}")
-      end
-    end
   end
 end
 
@@ -443,13 +430,6 @@ class User
 end
 
 module PuavoAccounts
-  # Setup Mattermost logging
-  $mattermost = Mattermost::Bot.new(
-    CONFIG['mattermost']['server']  || '',
-    CONFIG['mattermost']['webhook'] || '',
-    'user-registration')
-  $mattermost.enable() if CONFIG['mattermost']['enabled']
-
   $mailer = PuavoAccounts::Mailer.new
 
   class Root < Sinatra::Base
