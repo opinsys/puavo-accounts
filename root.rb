@@ -27,10 +27,10 @@ class PuavoRestWrapper
   end
 
   def auth_request(username, password)
-    HTTP.basic_auth({
+    HTTP.basic_auth(
       :user => username,
       :pass => password
-    }).headers({
+    ).headers({
       'host' => @domain,
     })
   end
