@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'http'
+
 class PuavoRestWrapper
   def initialize(domain, log)
     unless CONFIG['organisations'].include?(domain) then
