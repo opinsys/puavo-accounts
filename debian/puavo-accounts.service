@@ -77,6 +77,7 @@ CapabilityBoundingSet=~CAP_LEASE
 CapabilityBoundingSet=~CAP_SYS_PACCT
 CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG
 CapabilityBoundingSet=~CAP_WAKE_ALARM
+CapabilityBoundingSet=~CAP_BPF
 
 # syscall filtering
 SystemCallArchitectures=native
@@ -88,11 +89,15 @@ SystemCallFilter=~@reboot
 SystemCallFilter=~@swap
 SystemCallFilter=~@cpu-emulation
 SystemCallFilter=~@obsolete
+SystemCallFilter=~@resources
+SystemCallFilter=~@raw-io
+SystemCallFilter=~@privileged
 
 # Filesystem restrictions
 WorkingDirectory=/var/app/puavo-accounts
 ReadOnlyPaths=/etc/puavo-accounts.yml
 InaccessiblePaths=/adm-home
+UMask=0377
 
 [Install]
 WantedBy=multi-user.target
