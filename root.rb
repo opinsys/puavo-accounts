@@ -11,8 +11,6 @@ require_relative 'lib/mailer'
 require_relative 'lib/log_with_id'
 require_relative 'lib/puavo_rest'
 
-class OrgNotConfigured < StandardError; end
-
 def empty_field(name)  ; { 'name' => name, 'reason' => 'empty'             }; end
 def invalid_field(name); { 'name' => name, 'reason' => 'failed_validation' }; end
 def too_long(name)     ; { 'name' => name, 'reason' => 'too_long'          }; end
