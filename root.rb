@@ -370,9 +370,9 @@ module PuavoAccounts
     register Sinatra::R18n
 
     before do
-      request_headers = request.env.select{|k,v| k.start_with?("HTTP_")}
-      if request_headers["HTTP_AUTHORIZATION"]
-        request_headers["HTTP_AUTHORIZATION"] = "[FILTERED]"
+      request_headers = request.env.select { |k, v| k.start_with?('HTTP_') }
+      if request_headers['HTTP_AUTHORIZATION']
+        request_headers['HTTP_AUTHORIZATION'] = '[FILTERED]'
       end
     end
 
@@ -385,7 +385,7 @@ module PuavoAccounts
       return if err.nil?
       return if err.instance_of?(Sinatra::NotFound)
 
-      logger.error "unhandled exception:"
+      logger.error 'unhandled exception:'
       logger.error "    code: #{err.class.name}"
       logger.error "    message: #{err.message}"
       logger.error "    backtrace: #{err.backtrace}"
@@ -438,7 +438,7 @@ module PuavoAccounts
             $mailer.send(:to => user.email, :subject => subject, :body => body)
             log.info "sent a confirmation email to \"#{user.email}\""
           rescue StandardError => error
-            log.error "email sending failed:"
+            log.error 'email sending failed:'
             log.error "   address: #{user.email}"
             log.error "   error: #{error}"
 
@@ -446,7 +446,7 @@ module PuavoAccounts
             # XXX (A dirty hack that can be removed once we have a properly
             # XXX functioning network).
             if !send_retried && error.to_s.include?('Connection reset by peer') then
-              log.error "    --> Retrying once"
+              log.error '    --> Retrying once'
               send_retried = true
               sleep(1)
               retry
