@@ -12,7 +12,7 @@ Group=puavo
 SyslogIdentifier=puavo-accounts
 WorkingDirectory=/var/app/puavo-accounts
 Environment="RACK_ENV=production"
-ExecStart=/bin/sh -c "bundle exec puma --workers 4 --port 9491"
+ExecStart=/bin/sh -c "bundle exec puma --workers 0 --threads 8:8 --port 9491"
 Restart=on-abnormal
 RestartSec=30s
 
